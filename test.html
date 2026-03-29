@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Socket Demo</title>
+</head>
+<body>
+  <h2>Real-Time Appointment Notification</h2>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script>
+    const socket = io("http://localhost:3000");
+
+    socket.on("connect", () => {
+      console.log("Connected:", socket.id);
+    });
+
+    socket.on("newAppointment", (msg) => {
+      alert(msg); // popup showing the new appointment message
+      console.log(msg);
+    });
+  </script>
+</body>
+</html>
